@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LearnScape — Your Learning Adventure</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CSS VARIABLES & RESET
+   ============================================================ */
+:root {
+  --bg: #f0f4ff;
+  --card: #ffffff;
+  --sidebar: #1e1b4b;
+  --sidebar-accent: #312e81;
+  --purple: #6c63ff;
+  --purple-light: #ede9fe;
+  --pink: #f472b6;
+  --pink-light: #fce7f3;
+  --teal: #06b6d4;
+  --teal-light: #cffafe;
+  --orange: #f97316;
+  --orange-light: #ffedd5;
+  --green: #22c55e;
+  --green-light: #dcfce7;
+  --yellow: #eab308;
+  --yellow-light: #fef9c3;
+  --red: #ef4444;
+  --text-dark: #1e1b4b;
+  --text-mid: #4b5563;
+  --text-light: #9ca3af;
+  --shadow: 0 4px 24px rgba(108,99,255,0.10);
+  --shadow-md: 0 8px 32px rgba(108,99,255,0.16);
+  --radius: 20px;
+  --radius-sm: 12px;
+  --transition: all 0.3s cubic-bezier(.4,0,.2,1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text-dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   LAYOUT — APP SHELL
+   ============================================================ */
+.app-shell {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 100vh;
+}
+
+/* ============================================================
+   LEFT SIDEBAR — STUDENT PROFILE
+   ============================================================ */
+.sidebar {
+  background: var(--sidebar);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 20px 24px;
+  gap: 20px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 10;
+}
+.sidebar-logo {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.7rem;
+  letter-spacing: 1px;
+  color: #a5b4fc;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.sidebar-logo span { color: var(--purple); }
+
+/* Profile card */
+.profile-card {
+  background: var(--sidebar-accent);
+  border-radius: var(--radius);
+  padding: 20px 16px;
+  text-align: center;
+  position: relative;
+}
+.avatar-wrap {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+.avatar-wrap img {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  border: 3px solid var(--purple);
+  object-fit: cover;
+}
+.online-dot {
+  width: 14px; height: 14px;
+  background: var(--green);
+  border: 2px solid var(--sidebar-accent);
+  border-radius: 50%;
+  position: absolute; bottom: 2px; right: 2px;
+}
+.student-name {
+  font-weight: 800; font-size: 1rem;
+  color: #fff;
+}
+.student-grade {
+  font-size: 0.78rem;
+  color: #a5b4fc;
+  margin-top: 2px;
+}
+.about-me {
+  font-size: 0.75rem;
+  color: #c7d2fe;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+.fav-subject {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(108,99,255,0.3);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 0.75rem;
+  color: #e0e7ff;
+  margin-top: 8px;
+}
+
+/* Streak */
+.streak-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #f97316, #fbbf24);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: #fff;
+}
+.streak-days { font-size: 1.4rem; font-family: 'Fredoka One', cursive; }
+
+/* Progress bar */
+.progress-section label {
+  font-size: 0.75rem;
+  color: #a5b4fc;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.progress-track {
+  background: rgba(255,255,255,0.12);
+  border-radius: 99px;
+  height: 8px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--purple), var(--pink));
+  transition: width 0.8s cubic-bezier(.4,0,.2,1);
+}
+
+/* XP & Level */
+.xp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255,255,255,0.06);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+}
+.xp-label { font-size: 0.75rem; color: #a5b4fc; }
+.xp-val { font-size: 1.1rem; font-weight: 800; color: #fbbf24; }
+.level-badge {
+  background: linear-gradient(135deg, #6c63ff, #a855f7);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* Badges */
+.badges-section h4 {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #a5b4fc;
+  margin-bottom: 10px;
+}
+.badges-grid {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: var(--sidebar-accent);
+  border-radius: 12px;
+  padding: 8px 10px;
+  font-size: 0.65rem;
+  color: #c7d2fe;
+  border: 1px solid rgba(255,255,255,0.08);
+  transition: var(--transition);
+  cursor: default;
+}
+.badge .icon { font-size: 1.3rem; }
+.badge.unlocked { border-color: var(--yellow); color: var(--yellow); }
+.badge.locked { opacity: 0.4; }
+.badge:hover { transform: translateY(-2px); }
+
+/* Sidebar Nav */
+.sidebar-nav { display: flex; flex-direction: column; gap: 4px; }
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #a5b4fc;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.nav-item:hover, .nav-item.active {
+  background: rgba(108,99,255,0.25);
+  color: #fff;
+}
+.nav-item .nav-icon { font-size: 1.1rem; width: 22px; text-align: center; }
+
+/* ============================================================
+   RIGHT — MAIN CONTENT
+   ============================================================ */
+.main-content {
+  padding: 32px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 960px;
+}
+
+/* ============================================================
+   SCREENS (views)
+   ============================================================ */
+.screen { display: none; animation: fadeSlideIn 0.4s ease; }
+.screen.active { display: flex; flex-direction: column; gap: 28px; }
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   HEADER ROW
+   ============================================================ */
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.page-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 2rem;
+  color: var(--text-dark);
+}
+.page-subtitle { color: var(--text-mid); font-size: 0.9rem; margin-top: 2px; }
+.xp-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--yellow-light);
+  border: 1.5px solid var(--yellow);
+  border-radius: 99px;
+  padding: 6px 14px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: #92400e;
+}
+
+/* ============================================================
+   DAILY CHALLENGE BANNER
+   ============================================================ */
+.challenge-banner {
+  background: linear-gradient(135deg, #6c63ff 0%, #a855f7 60%, #f472b6 100%);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.challenge-banner::before {
+  content: '⭐';
+  font-size: 80px;
+  position: absolute;
+  right: 160px; top: -10px;
+  opacity: 0.15;
+}
+.challenge-banner::after {
+  content: '🚀';
+  font-size: 60px;
+  position: absolute;
+  right: 60px; top: 10px;
+  opacity: 0.2;
+}
+.challenge-tag {
+  background: rgba(255,255,255,0.2);
+  border-radius: 99px;
+  padding: 3px 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  display: inline-block;
+}
+.challenge-title { font-family: 'Fredoka One', cursive; font-size: 1.4rem; }
+.challenge-desc { font-size: 0.82rem; opacity: 0.85; margin-top: 4px; }
+.btn-challenge {
+  background: #fff;
+  color: var(--purple);
+  border: none;
+  border-radius: 99px;
+  padding: 10px 22px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 0.88rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+.btn-challenge:hover { transform: scale(1.05); box-shadow: 0 4px 16px rgba(0,0,0,0.2); }
+
+/* ============================================================
+   SUBJECT CARDS
+   ============================================================ */
+.section-label {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.2rem;
+  color: var(--text-dark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.subject-card {
+  border-radius: var(--radius);
+  padding: 24px 20px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.subject-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: var(--shadow-md);
+}
+.subject-card.science {
+  background: linear-gradient(135deg, #dbeafe, #ede9fe);
+  border: 1.5px solid #bfdbfe;
+}
+.subject-card.maths {
+  background: linear-gradient(135deg, #dcfce7, #cffafe);
+  border: 1.5px solid #86efac;
+}
+.subject-card.english {
+  background: linear-gradient(135deg, #fce7f3, #fff7ed);
+  border: 1.5px solid #f9a8d4;
+}
+.subject-icon { font-size: 2.4rem; }
+.subject-name {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.2rem;
+  color: var(--text-dark);
+}
+.subject-lessons { font-size: 0.78rem; color: var(--text-mid); }
+.subject-progress-bar {
+  height: 5px;
+  background: rgba(0,0,0,0.08);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+.subject-progress-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 1s ease;
+}
+.science .subject-progress-fill { background: linear-gradient(90deg, #6c63ff, #60a5fa); }
+.maths   .subject-progress-fill { background: linear-gradient(90deg, #22c55e, #06b6d4); }
+.english .subject-progress-fill { background: linear-gradient(90deg, #f472b6, #f97316); }
+
+/* Continue learning row */
+.continue-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: var(--shadow);
+  border: 1.5px solid #e0e7ff;
+}
+.continue-info { display: flex; align-items: center; gap: 14px; }
+.continue-thumb {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  background: var(--purple-light);
+}
+.continue-title { font-weight: 800; font-size: 0.95rem; }
+.continue-sub { font-size: 0.78rem; color: var(--text-mid); margin-top: 2px; }
+.btn-continue {
+  background: linear-gradient(135deg, var(--purple), #a855f7);
+  color: #fff;
+  border: none;
+  border-radius: 99px;
+  padding: 10px 22px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.btn-continue:hover { transform: scale(1.04); box-shadow: 0 4px 16px rgba(108,99,255,0.35); }
+
+/* ============================================================
+   LESSONS SCREEN
+   ============================================================ */
+.lesson-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.btn-back {
+  background: var(--card);
+  border: 1.5px solid #e0e7ff;
+  border-radius: 99px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--text-dark);
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-back:hover { background: var(--purple-light); border-color: var(--purple); color: var(--purple); }
+
+.lesson-list { display: flex; flex-direction: column; gap: 14px; }
+.lesson-item {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  border: 1.5px solid #e0e7ff;
+  transition: var(--transition);
+}
+.lesson-item:hover { border-color: var(--purple); transform: translateX(4px); }
+.lesson-num {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  background: var(--purple-light);
+  color: var(--purple);
+}
+.lesson-num.done { background: var(--green-light); color: var(--green); }
+.lesson-item-title { font-weight: 800; font-size: 0.95rem; }
+.lesson-item-sub { font-size: 0.78rem; color: var(--text-mid); margin-top: 2px; }
+.lesson-stars { margin-left: auto; font-size: 0.85rem; }
+
+/* ============================================================
+   LESSON CONTENT SCREEN
+   ============================================================ */
+.lesson-content-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: var(--shadow);
+  border: 1.5px solid #e0e7ff;
+}
+.lesson-content-card h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.6rem;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+}
+.lesson-content-card p {
+  color: var(--text-mid);
+  line-height: 1.8;
+  font-size: 0.95rem;
+  margin-bottom: 14px;
+}
+.lesson-highlight {
+  background: var(--purple-light);
+  border-left: 4px solid var(--purple);
+  border-radius: 0 12px 12px 0;
+  padding: 14px 18px;
+  margin: 16px 0;
+  font-weight: 700;
+  color: var(--text-dark);
+  font-size: 0.92rem;
+}
+.fun-fact-box {
+  background: linear-gradient(135deg, var(--yellow-light), var(--orange-light));
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  margin: 16px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.88rem;
+  color: #92400e;
+  font-weight: 600;
+}
+.fun-fact-box .emoji { font-size: 1.5rem; flex-shrink: 0; }
+
+.lesson-image-box {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin: 20px 0;
+  border: 1.5px solid #e0e7ff;
+  background: var(--purple-light);
+  padding: 20px;
+  text-align: center;
+  font-size: 5rem;
+}
+
+.btn-next {
+  background: linear-gradient(135deg, var(--purple), #a855f7);
+  color: #fff;
+  border: none;
+  border-radius: 99px;
+  padding: 14px 32px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.btn-next:hover { transform: scale(1.04); box-shadow: 0 6px 20px rgba(108,99,255,0.4); }
+
+/* ============================================================
+   CURIOUS QUESTIONS
+   ============================================================ */
+.questions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.q-bubble {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 22px 18px;
+  box-shadow: var(--shadow);
+  border: 2px solid #e0e7ff;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+.q-bubble:hover { border-color: var(--purple); transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.q-bubble .q-icon { font-size: 2rem; }
+.q-bubble .q-text { font-weight: 700; font-size: 0.92rem; color: var(--text-dark); line-height: 1.5; }
+.q-bubble .q-hint { font-size: 0.75rem; color: var(--text-mid); }
+.q-reveal {
+  background: var(--purple-light);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--purple);
+  display: none;
+  margin-top: 8px;
+  animation: fadeSlideIn 0.3s ease;
+}
+.q-bubble.revealed .q-reveal { display: block; }
+.q-bubble.revealed { border-color: var(--purple); background: var(--purple-light); }
+
+/* ============================================================
+   QUIZ / ASSESSMENT
+   ============================================================ */
+.quiz-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: var(--shadow);
+  border: 1.5px solid #e0e7ff;
+}
+.quiz-progress-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.quiz-step-label { font-size: 0.82rem; color: var(--text-mid); font-weight: 600; }
+.quiz-progress-bar {
+  flex: 1;
+  height: 8px;
+  background: #e0e7ff;
+  border-radius: 99px;
+  overflow: hidden;
+}
+.quiz-progress-active {
+  height: 100%;
+  background: linear-gradient(90deg, var(--purple), var(--pink));
+  border-radius: 99px;
+  transition: width 0.5s ease;
+}
+.quiz-question { font-family: 'Fredoka One', cursive; font-size: 1.3rem; margin-bottom: 22px; line-height: 1.4; }
+.quiz-options { display: flex; flex-direction: column; gap: 12px; }
+.quiz-opt {
+  background: var(--bg);
+  border: 2px solid #e0e7ff;
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.92rem;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-dark);
+  text-align: left;
+}
+.quiz-opt:hover:not(.answered) { border-color: var(--purple); background: var(--purple-light); color: var(--purple); }
+.quiz-opt.correct  { border-color: var(--green); background: var(--green-light); color: #166534; }
+.quiz-opt.wrong    { border-color: var(--red); background: #fee2e2; color: #991b1b; }
+.quiz-opt.answered { cursor: not-allowed; }
+.opt-letter {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: #e0e7ff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+.quiz-opt.correct .opt-letter  { background: var(--green); color: #fff; }
+.quiz-opt.wrong   .opt-letter  { background: var(--red); color: #fff; }
+.quiz-feedback {
+  margin-top: 16px;
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: none;
+  animation: fadeSlideIn 0.3s ease;
+}
+.quiz-feedback.show { display: flex; align-items: center; gap: 10px; }
+.quiz-feedback.correct { background: var(--green-light); color: #166534; }
+.quiz-feedback.wrong   { background: #fee2e2; color: #991b1b; }
+
+/* Score screen */
+.score-screen {
+  text-align: center;
+  padding: 40px 32px;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.score-emoji { font-size: 5rem; display: block; margin-bottom: 16px; animation: bounce 0.6s ease infinite alternate; }
+@keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-12px); } }
+.score-title { font-family: 'Fredoka One', cursive; font-size: 2.2rem; color: var(--text-dark); }
+.score-sub { color: var(--text-mid); margin: 8px 0 22px; }
+.score-big {
+  font-family: 'Fredoka One', cursive;
+  font-size: 4rem;
+  background: linear-gradient(135deg, var(--purple), var(--pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.stars-row { font-size: 2rem; margin: 12px 0 24px; letter-spacing: 4px; }
+.confetti-msg {
+  background: linear-gradient(135deg, var(--yellow-light), var(--orange-light));
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  font-weight: 700;
+  color: #92400e;
+  margin: 0 auto 24px;
+  max-width: 380px;
+}
+.btn-retry {
+  background: linear-gradient(135deg, var(--purple), #a855f7);
+  color: #fff;
+  border: none;
+  border-radius: 99px;
+  padding: 12px 28px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: var(--transition);
+  margin: 0 8px;
+}
+.btn-retry:hover { transform: scale(1.04); box-shadow: 0 6px 20px rgba(108,99,255,0.35); }
+.btn-home {
+  background: var(--card);
+  color: var(--purple);
+  border: 2px solid var(--purple);
+  border-radius: 99px;
+  padding: 12px 28px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: var(--transition);
+  margin: 0 8px;
+}
+.btn-home:hover { background: var(--purple-light); }
+
+/* ============================================================
+   TOAST NOTIFICATION
+   ============================================================ */
+.toast {
+  position: fixed;
+  bottom: 28px; right: 28px;
+  background: #1e1b4b;
+  color: #fff;
+  border-radius: var(--radius-sm);
+  padding: 14px 20px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transform: translateY(80px);
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(.4,0,.2,1);
+  z-index: 100;
+  max-width: 320px;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* ============================================================
+   FLOATING XP POP
+   ============================================================ */
+.xp-pop {
+  position: fixed;
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.4rem;
+  color: var(--yellow);
+  pointer-events: none;
+  animation: xpFloat 1.2s ease forwards;
+  z-index: 999;
+}
+@keyframes xpFloat {
+  0%   { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-60px) scale(1.4); }
+}
+
+/* ============================================================
+   MOBILE RESPONSIVE
+   ============================================================ */
+@media (max-width: 900px) {
+  .app-shell { grid-template-columns: 1fr; }
+  .sidebar {
+    position: fixed; left: -280px; top: 0; bottom: 0;
+    transition: left 0.3s ease; z-index: 50;
+  }
+  .sidebar.open { left: 0; }
+  .main-content { padding: 20px 16px; }
+  .subjects-grid { grid-template-columns: 1fr 1fr; }
+  .questions-grid { grid-template-columns: 1fr; }
+  .mobile-menu-btn {
+    display: flex;
+    position: fixed; top: 16px; left: 16px;
+    z-index: 60;
+    width: 40px; height: 40px;
+    background: var(--sidebar);
+    border: none; border-radius: 12px;
+    align-items: center; justify-content: center;
+    font-size: 1.2rem; color: #fff; cursor: pointer;
+  }
+  .overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 40;
+  }
+  .overlay.show { display: block; }
+}
+@media (min-width: 901px) {
+  .mobile-menu-btn { display: none; }
+}
+@media (max-width: 480px) {
+  .subjects-grid { grid-template-columns: 1fr; }
+  .page-title { font-size: 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Mobile menu button -->
+<button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<!-- Toast notification -->
+<div class="toast" id="toast">
+  <span id="toast-icon">🎉</span>
+  <span id="toast-msg">Achievement unlocked!</span>
+</div>
+
+<div class="app-shell">
+
+  <!-- ===========================
+       LEFT SIDEBAR
+       =========================== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      🎓 <span>Learn</span>Scape
+    </div>
+
+    <!-- Student Profile -->
+    <div class="profile-card">
+      <div class="avatar-wrap">
+        <!-- SVG avatar since no real photo available -->
+        <svg width="72" height="72" viewBox="0 0 72 72" style="border-radius:50%;border:3px solid #6c63ff;">
+          <circle cx="36" cy="36" r="36" fill="#ede9fe"/>
+          <circle cx="36" cy="28" r="14" fill="#6c63ff"/>
+          <ellipse cx="36" cy="60" rx="22" ry="16" fill="#6c63ff"/>
+        </svg>
+        <div class="online-dot"></div>
+      </div>
+      <div class="student-name">Priya Sharma ✨</div>
+      <div class="student-grade">Grade 9 • Roll No. 14</div>
+      <div class="about-me">Love science experiments 🔬 and solving puzzles 🧩. Aspiring astronaut! 🚀</div>
+      <div class="fav-subject">⭐ Fav: Science</div>
+    </div>
+
+    <!-- Streak -->
+    <div class="streak-row">
+      <span>🔥</span>
+      <div>
+        <div class="streak-days" id="streak-count">7</div>
+        <div style="font-size:0.7rem;opacity:0.85;">Day Streak!</div>
+      </div>
+      <div style="margin-left:auto;font-size:0.75rem;opacity:0.85;">Keep it up!</div>
+    </div>
+
+    <!-- XP & Level -->
+    <div class="xp-row">
+      <div>
+        <div class="xp-label">Total XP</div>
+        <div class="xp-val" id="xp-display">⚡ 340 XP</div>
+      </div>
+      <div class="level-badge" id="level-badge">Level 3</div>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-section">
+      <label>
+        <span>Course Progress</span>
+        <span id="progress-pct">42%</span>
+      </label>
+      <div class="progress-track">
+        <div class="progress-fill" id="main-progress" style="width:42%"></div>
+      </div>
+    </div>
+
+    <!-- Badges -->
+    <div class="badges-section">
+      <h4>🏆 Achievements</h4>
+      <div class="badges-grid">
+        <div class="badge unlocked" title="Started your journey!">
+          <span class="icon">🌱</span>Beginner
+        </div>
+        <div class="badge unlocked" title="Completed 5 lessons!">
+          <span class="icon">🧭</span>Explorer
+        </div>
+        <div class="badge" id="badge-top" title="Score 100% in a quiz">
+          <span class="icon">🏅</span>Top Learner
+        </div>
+        <div class="badge locked" title="Complete all subjects">
+          <span class="icon">🔒</span>Master
+        </div>
+      </div>
+    </div>
+
+    <!-- Nav -->
+    <nav class="sidebar-nav">
+      <div class="nav-item active" onclick="showScreen('home'); setActive(this)">
+        <span class="nav-icon">🏠</span> Home
+      </div>
+      <div class="nav-item" onclick="showScreen('home'); setActive(this)">
+        <span class="nav-icon">📚</span> Subjects
+      </div>
+      <div class="nav-item" onclick="showScreen('home'); setActive(this)">
+        <span class="nav-icon">📊</span> Progress
+      </div>
+      <div class="nav-item" onclick="startChallenge(); setActive(this)">
+        <span class="nav-icon">⚡</span> Daily Challenge
+      </div>
+    </nav>
+  </aside>
+
+  <!-- ===========================
+       MAIN CONTENT
+       =========================== -->
+  <main class="main-content">
+
+    <!-- =========================================
+         HOME SCREEN
+         ========================================= -->
+    <section class="screen active" id="screen-home">
+      <!-- Header -->
+      <div class="header-row">
+        <div>
+          <div class="page-title">Hey, Priya! 👋</div>
+          <div class="page-subtitle">Ready for today's adventure?</div>
+        </div>
+        <div class="xp-chip">⚡ <span id="top-xp">340</span> XP</div>
+      </div>
+
+      <!-- Daily Challenge Banner -->
+      <div class="challenge-banner">
+        <div>
+          <div class="challenge-tag">🔥 Daily Challenge</div>
+          <div class="challenge-title">Quick Science Quiz!</div>
+          <div class="challenge-desc">5 questions · +50 XP · 3 min</div>
+        </div>
+        <button class="btn-challenge" onclick="startChallenge()">Start Now →</button>
+      </div>
+
+      <!-- Continue Learning -->
+      <div>
+        <div class="section-label">🔄 Continue Learning</div>
+        <div style="margin-top:12px;">
+          <div class="continue-card">
+            <div class="continue-info">
+              <div class="continue-thumb">⚗️</div>
+              <div>
+                <div class="continue-title">Chemical Reactions</div>
+                <div class="continue-sub">Science • Lesson 3 of 5 • 60% done</div>
+              </div>
+            </div>
+            <button class="btn-continue" onclick="openSubject('science')">Continue →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subjects -->
+      <div>
+        <div class="section-label">📖 My Subjects</div>
+        <div class="subjects-grid" style="margin-top:12px;">
+          <div class="subject-card science" onclick="openSubject('science')">
+            <div class="subject-icon">🔬</div>
+            <div class="subject-name">Science</div>
+            <div class="subject-lessons">5 lessons • 3 done</div>
+            <div class="subject-progress-bar">
+              <div class="subject-progress-fill" style="width:60%"></div>
+            </div>
+          </div>
+          <div class="subject-card maths" onclick="openSubject('maths')">
+            <div class="subject-icon">📐</div>
+            <div class="subject-name">Maths</div>
+            <div class="subject-lessons">6 lessons • 2 done</div>
+            <div class="subject-progress-bar">
+              <div class="subject-progress-fill" style="width:33%"></div>
+            </div>
+          </div>
+          <div class="subject-card english" onclick="openSubject('english')">
+            <div class="subject-icon">📝</div>
+            <div class="subject-name">English</div>
+            <div class="subject-lessons">4 lessons • 1 done</div>
+            <div class="subject-progress-bar">
+              <div class="subject-progress-fill" style="width:25%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         LESSONS LIST SCREEN
+         ========================================= -->
+    <section class="screen" id="screen-lessons">
+      <div class="lesson-header">
+        <button class="btn-back" onclick="showScreen('home')">← Back</button>
+        <div>
+          <div class="page-title" id="lessons-title">Science Lessons</div>
+          <div class="page-subtitle" id="lessons-subtitle">Pick a lesson to start!</div>
+        </div>
+      </div>
+      <div class="lesson-list" id="lesson-list">
+        <!-- Filled by JS -->
+      </div>
+    </section>
+
+    <!-- =========================================
+         LESSON CONTENT SCREEN
+         ========================================= -->
+    <section class="screen" id="screen-lesson-content">
+      <div class="lesson-header">
+        <button class="btn-back" id="lesson-back-btn" onclick="showScreen('lessons')">← Lessons</button>
+        <div class="page-title" id="lesson-content-title">Lesson Title</div>
+      </div>
+      <div class="lesson-content-card" id="lesson-body">
+        <!-- Filled by JS -->
+      </div>
+      <button class="btn-next" onclick="showCuriousQuestions()">Curious Questions 🤔 →</button>
+    </section>
+
+    <!-- =========================================
+         CURIOUS QUESTIONS SCREEN
+         ========================================= -->
+    <section class="screen" id="screen-questions">
+      <div class="lesson-header">
+        <button class="btn-back" onclick="showScreen('lesson-content')">← Lesson</button>
+        <div>
+          <div class="page-title">Think About It! 🤔</div>
+          <div class="page-subtitle">Tap each card to reveal the answer</div>
+        </div>
+      </div>
+      <div class="questions-grid" id="questions-grid">
+        <!-- Filled by JS -->
+      </div>
+      <button class="btn-next" onclick="showScreen('quiz')">Take the Quiz! 🎯 →</button>
+    </section>
+
+    <!-- =========================================
+         QUIZ SCREEN
+         ========================================= -->
+    <section class="screen" id="screen-quiz">
+      <div class="lesson-header">
+        <button class="btn-back" onclick="showScreen('questions')">← Questions</button>
+        <div>
+          <div class="page-title">Assessment 🎯</div>
+          <div class="page-subtitle" id="quiz-subject-label">Science Quiz</div>
+        </div>
+      </div>
+      <div class="quiz-card" id="quiz-card">
+        <!-- Filled by JS -->
+      </div>
+    </section>
+
+    <!-- =========================================
+         SCORE SCREEN
+         ========================================= -->
+    <section class="screen" id="screen-score">
+      <div class="score-screen">
+        <span class="score-emoji" id="score-emoji">🎉</span>
+        <div class="score-title" id="score-title">Amazing Work!</div>
+        <div class="score-sub" id="score-sub">You completed the quiz!</div>
+        <div class="score-big" id="score-big">8/10</div>
+        <div class="stars-row" id="score-stars">⭐⭐⭐</div>
+        <div class="confetti-msg" id="score-msg">🎊 Great job! You earned 40 XP and unlocked a new badge!</div>
+        <div style="margin-top:8px;">
+          <button class="btn-retry" onclick="retryQuiz()">🔄 Try Again</button>
+          <button class="btn-home" onclick="showScreen('home')">🏠 Home</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ============================================================
+     JavaScript — App Logic
+     ============================================================ -->
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const SUBJECTS = {
+  science: {
+    name: '🔬 Science',
+    subtitle: 'Explore the natural world',
+    lessons: [
+      {
+        title: 'Introduction to Cells',
+        sub: 'The building blocks of life',
+        done: true, stars: 3,
+        emoji: '🔬',
+        content: `
+          <h2>🔬 Introduction to Cells</h2>
+          <p>The <strong>cell</strong> is the basic structural and functional unit of all living organisms. Every living thing — from the tiniest bacteria to the largest whale — is made up of cells!</p>
+          <div class="lesson-highlight">💡 Key Fact: The average human body contains about <strong>37 trillion cells</strong>!</div>
+          <p>Cells are so small that they can only be seen using a microscope. The study of cells is called <strong>Cytology</strong>.</p>
+          <div class="lesson-image-box">🔬</div>
+          <p>There are two main types of cells:</p>
+          <p>🔹 <strong>Prokaryotic cells</strong> — simple cells with no nucleus (e.g., bacteria)<br>
+             🔹 <strong>Eukaryotic cells</strong> — complex cells with a defined nucleus (e.g., animal and plant cells)</p>
+          <div class="fun-fact-box">
+            <span class="emoji">🤩</span>
+            <span><strong>Fun Fact:</strong> A red blood cell lives for only 120 days, but a nerve cell can live for your entire lifetime!</span>
+          </div>
+          <p>Every cell has three main parts: the <strong>cell membrane</strong>, the <strong>cytoplasm</strong>, and the <strong>nucleus</strong>. Plant cells also have a cell wall and chloroplasts!</p>
+        `,
+        questions: [
+          { icon: '🧬', q: 'Why are cells called the "building blocks of life"?', hint: 'Think about what buildings are made of...', answer: 'Just like bricks make a building, cells make every living thing. All life processes happen inside cells — they are the smallest unit that can carry out life functions!' },
+          { icon: '🔭', q: 'Why can\'t we see cells with our naked eyes?', hint: 'Think about the size of a cell...', answer: 'Most cells are only 10–100 micrometers in size. That is 10 times smaller than a single strand of hair! We need a microscope to see them.' },
+          { icon: '🌿', q: 'How are plant and animal cells different?', hint: 'Think about what plants have that animals don\'t...', answer: 'Plant cells have a rigid cell wall, chloroplasts for making food, and a large central vacuole. Animal cells have none of these but have centrioles instead!' },
+          { icon: '⚡', q: 'What would happen if a cell had no nucleus?', hint: 'The nucleus is the control center...', answer: 'Without a nucleus, the cell would have no instructions to function! It couldn\'t grow, reproduce, or make proteins. Bacteria manage without a true nucleus because they are very simple!' },
+        ],
+        quiz: [
+          { q: 'What is the basic unit of life?', opts: ['Atom','Cell','Tissue','Organ'], ans: 1 },
+          { q: 'Which organelle controls all cell activities?', opts: ['Mitochondria','Ribosome','Nucleus','Vacuole'], ans: 2 },
+          { q: 'Cells that have NO nucleus are called?', opts: ['Eukaryotic','Prokaryotic','Animal cells','Nerve cells'], ans: 1 },
+          { q: 'Which part is found in plant cells but NOT animal cells?', opts: ['Nucleus','Cell membrane','Chloroplast','Cytoplasm'], ans: 2 },
+          { q: 'The study of cells is called?', opts: ['Biology','Zoology','Cytology','Botany'], ans: 2 },
+        ]
+      },
+      {
+        title: 'Chemical Reactions',
+        sub: 'When matter changes',
+        done: true, stars: 2,
+        emoji: '⚗️',
+        content: `
+          <h2>⚗️ Chemical Reactions</h2>
+          <p>A <strong>chemical reaction</strong> is a process where substances (called reactants) are transformed into new substances (called products). The atoms are rearranged but never created or destroyed!</p>
+          <div class="lesson-highlight">⚗️ <strong>Law of Conservation of Mass:</strong> In any chemical reaction, the total mass of the reactants always equals the total mass of the products.</div>
+          <p>We write chemical reactions as <strong>equations</strong>. For example:<br>
+          <code style="background:#ede9fe;padding:4px 10px;border-radius:8px;font-size:0.95rem;">H₂ + O₂ → H₂O</code><br>
+          This means hydrogen reacts with oxygen to form water!</p>
+          <div class="lesson-image-box">⚗️🔥💧</div>
+          <p>Types of Chemical Reactions:</p>
+          <p>🔵 <strong>Combination</strong>: A + B → AB<br>
+             🟢 <strong>Decomposition</strong>: AB → A + B<br>
+             🟡 <strong>Displacement</strong>: A + BC → AC + B<br>
+             🔴 <strong>Double Displacement</strong>: AB + CD → AD + CB</p>
+          <div class="fun-fact-box">
+            <span class="emoji">🍎</span>
+            <span><strong>Fun Fact:</strong> When an apple turns brown after cutting, that's a chemical reaction! Oxygen reacts with iron in the apple's cells — just like rust on metal!</span>
+          </div>
+        `,
+        questions: [
+          { icon: '🔥', q: 'Is burning paper a physical or chemical change? Why?', hint: 'Can you turn ashes back into paper?', answer: 'Burning is a CHEMICAL change! New substances (ash, smoke, CO₂) are formed and the change cannot be reversed. Physical changes are reversible — like tearing paper.' },
+          { icon: '🌊', q: 'Why does iron rust but gold does not?', hint: 'Think about reactivity...', answer: 'Iron is more reactive and easily reacts with oxygen and water to form iron oxide (rust). Gold is extremely non-reactive — it sits at the bottom of the reactivity series!' },
+          { icon: '💥', q: 'What makes baking soda + vinegar fizz?', hint: 'An acid + a base = ?', answer: 'Vinegar (acid) reacts with baking soda (base) in a double displacement + decomposition reaction, producing CO₂ gas — that\'s the fizz! Plus water and sodium acetate.' },
+          { icon: '⚡', q: 'Why is the law of conservation of mass important?', hint: 'Atoms are never destroyed...', answer: 'It tells us atoms are NEVER created or destroyed in a reaction — they just rearrange! This lets chemists balance equations and predict exactly how much product they will get.' },
+        ],
+        quiz: [
+          { q: 'What are the starting materials in a chemical reaction called?', opts: ['Products','Reactants','Elements','Compounds'], ans: 1 },
+          { q: 'H₂ + O₂ → H₂O is an example of which reaction?', opts: ['Decomposition','Displacement','Combination','Double Displacement'], ans: 2 },
+          { q: 'Which law states mass is conserved in a reaction?', opts: ['Newton\'s Law','Avogadro\'s Law','Law of Conservation of Mass','Boyle\'s Law'], ans: 2 },
+          { q: 'Rusting of iron is a _____ change.', opts: ['Physical','Chemical','Both','Neither'], ans: 1 },
+          { q: 'In the reaction AB → A + B, what type of reaction is this?', opts: ['Combination','Decomposition','Displacement','Neutralization'], ans: 1 },
+        ]
+      },
+      {
+        title: 'Force & Motion',
+        sub: 'Newton\'s laws of physics',
+        done: false, stars: 0,
+        emoji: '🚀',
+        content: `
+          <h2>🚀 Force & Motion</h2>
+          <p>A <strong>force</strong> is a push or pull that can change an object's state of motion. Forces can make things start, stop, speed up, slow down, or change direction.</p>
+          <div class="lesson-highlight">🍎 <strong>Newton's 1st Law:</strong> An object at rest stays at rest, and an object in motion stays in motion — unless acted upon by a net force.</div>
+          <p>Sir Isaac Newton described three fundamental laws of motion that explain how objects behave when forces act on them.</p>
+          <div class="lesson-image-box">🚀🌍⚖️</div>
+          <p><strong>Newton's 3 Laws:</strong><br>
+          1️⃣ <strong>Inertia</strong>: Objects resist changes in motion<br>
+          2️⃣ <strong>F = ma</strong>: Force = mass × acceleration<br>
+          3️⃣ <strong>Action-Reaction</strong>: Every action has an equal and opposite reaction</p>
+          <div class="fun-fact-box">
+            <span class="emoji">🍎</span>
+            <span><strong>Fun Fact:</strong> Newton was only 23 when he developed his theory of gravity — supposedly after seeing an apple fall from a tree!</span>
+          </div>
+        `,
+        questions: [
+          { icon: '🚗', q: 'Why do you lurch forward when a car brakes suddenly?', hint: 'Think about Newton\'s 1st Law...', answer: 'Your body was moving forward with the car. When the car stops, your body\'s inertia keeps it moving forward — that\'s Newton\'s 1st Law in action! Seatbelts stop you safely.' },
+          { icon: '🚀', q: 'How does a rocket launch into space?', hint: 'Action and reaction...', answer: 'Rocket engines push exhaust gases downward with tremendous force. By Newton\'s 3rd Law, the gases push the rocket UPWARD with equal force — lifting it into space!' },
+          { icon: '⚽', q: 'Why is it harder to kick a heavy ball than a light one?', hint: 'F = ma...', answer: 'From F = ma, if the same force is applied to a heavier mass, the acceleration is smaller. The heavy ball needs MORE force to reach the same acceleration as the light ball!' },
+          { icon: '🎳', q: 'Why does a bowling ball knock over pins?', hint: 'Think about momentum and force transfer...', answer: 'The heavy, fast-moving bowling ball has large momentum. When it hits the pins, it transfers force to them (Newton\'s 3rd Law), sending them flying in all directions!' },
+        ],
+        quiz: [
+          { q: 'The tendency of an object to resist change in motion is called?', opts: ['Gravity','Inertia','Friction','Force'], ans: 1 },
+          { q: 'According to F = ma, if force doubles and mass stays the same, acceleration?', opts: ['Halves','Stays same','Doubles','Quadruples'], ans: 2 },
+          { q: 'Newton\'s 3rd Law states:', opts: ['F=ma','Objects have inertia','Every action has an equal and opposite reaction','Force causes motion'], ans: 2 },
+          { q: 'Which scientist formulated the 3 Laws of Motion?', opts: ['Einstein','Galileo','Newton','Tesla'], ans: 2 },
+          { q: 'Unit of Force is?', opts: ['Joule','Watt','Newton','Pascal'], ans: 2 },
+        ]
+      },
+    ]
+  },
+  maths: {
+    name: '📐 Maths',
+    subtitle: 'Numbers, logic & patterns',
+    lessons: [
+      {
+        title: 'Polynomials',
+        sub: 'Expressions with variables',
+        done: true, stars: 3,
+        emoji: '📐',
+        content: `
+          <h2>📐 Polynomials</h2>
+          <p>A <strong>polynomial</strong> is an algebraic expression consisting of variables and coefficients, combined using addition, subtraction, and multiplication. The word comes from Greek: "poly" (many) + "nomial" (terms).</p>
+          <div class="lesson-highlight">📝 Example: 3x² + 5x − 7 is a polynomial with 3 terms!</div>
+          <p>Polynomials are classified by the number of terms:</p>
+          <p>🔹 <strong>Monomial</strong>: 1 term (e.g., 4x³)<br>
+             🔹 <strong>Binomial</strong>: 2 terms (e.g., x² + 3)<br>
+             🔹 <strong>Trinomial</strong>: 3 terms (e.g., x² + 2x + 1)</p>
+          <div class="lesson-image-box">📐✏️🔢</div>
+          <div class="fun-fact-box">
+            <span class="emoji">🎮</span>
+            <span><strong>Fun Fact:</strong> Video game graphics use polynomials to create smooth curves and 3D surfaces! Every character model is defined by polynomial equations.</span>
+          </div>
+        `,
+        questions: [
+          { icon: '🔢', q: 'What is the degree of 5x³ + 2x² − 7?', hint: 'Look at the highest power of x...', answer: 'The degree is 3! The degree of a polynomial is the highest power of the variable. Here, x³ has the highest power — which is 3.' },
+          { icon: '✏️', q: 'Is 3x + 1/x a polynomial? Why or why not?', hint: 'Polynomials can\'t have negative powers...', answer: 'NO! It is NOT a polynomial. 1/x = x⁻¹ has a negative exponent. Polynomials must have only non-negative integer exponents.' },
+          { icon: '🧮', q: 'What is (x + 3)(x − 3)?', hint: 'Think of the (a+b)(a-b) identity...', answer: 'This is the difference of squares identity: (a+b)(a−b) = a² − b². So (x+3)(x−3) = x² − 9!' },
+          { icon: '📊', q: 'Why are polynomials useful in real life?', hint: 'Think about shapes, physics, economics...', answer: 'Polynomials model everything from the path of a thrown ball (parabola = quadratic polynomial) to profit/loss in business, to the design of bridges and roller coasters!' },
+        ],
+        quiz: [
+          { q: 'What is the degree of 7x⁴ − 3x² + 1?', opts: ['1','2','4','7'], ans: 2 },
+          { q: '2x + 5 is a?', opts: ['Monomial','Binomial','Trinomial','Quadratic'], ans: 1 },
+          { q: 'The value of polynomial p(x) = x² − 4 at x = 2 is?', opts: ['0','4','-4','8'], ans: 0 },
+          { q: 'Which is NOT a polynomial?', opts: ['x² + 2x','3x − 1','x + 1/x','4x³'], ans: 2 },
+          { q: '(a + b)² = ?', opts: ['a² + b²','a² + 2ab + b²','a² − b²','2a + 2b'], ans: 1 },
+        ]
+      },
+      {
+        title: 'Linear Equations',
+        sub: 'Solving for the unknown',
+        done: true, stars: 2,
+        emoji: '🔣',
+        content: `
+          <h2>🔣 Linear Equations</h2>
+          <p>A <strong>linear equation</strong> is an equation where the highest power of the variable is 1. It always forms a straight line when graphed!</p>
+          <div class="lesson-highlight">📏 General form: ax + b = c — Solve for x!</div>
+          <p>To solve a linear equation, do the same operation on both sides to isolate the variable. Think of it like a balanced scale — whatever you do to one side, do to the other!</p>
+          <div class="fun-fact-box">
+            <span class="emoji">⚖️</span>
+            <span><strong>Fun Fact:</strong> Linear equations are used to calculate taxi fares, mobile data bills, and even Netflix pricing models!</span>
+          </div>
+        `,
+        questions: [
+          { icon: '⚖️', q: 'Solve: 2x + 5 = 13. What is x?', hint: 'Subtract 5 from both sides first...', answer: '2x + 5 = 13 → 2x = 8 → x = 4! Always subtract/add first, then divide/multiply.' },
+          { icon: '📈', q: 'Why do linear equations always form straight lines?', hint: 'Think about constant rate of change...', answer: 'Because the variable has no power other than 1, the rate of change is CONSTANT. For every 1 step in x, y changes by the same amount — creating a perfectly straight line!' },
+          { icon: '🚕', q: 'A taxi charges ₹20 base + ₹15/km. Write the equation.', hint: 'Let d = distance in km, C = cost...', answer: 'C = 15d + 20. This is a linear equation! If you travel 4 km: C = 15(4) + 20 = ₹80.' },
+          { icon: '🔄', q: 'Is 3x² + 2 = 0 a linear equation?', hint: 'What is the power of x?', answer: 'NO! It is quadratic, not linear. The x² term (power = 2) makes it non-linear. Linear equations only have x¹ (power = 1).' },
+        ],
+        quiz: [
+          { q: 'Solve: x + 7 = 15', opts: ['x=6','x=7','x=8','x=22'], ans: 2 },
+          { q: 'Solve: 3x = 18', opts: ['x=3','x=6','x=15','x=54'], ans: 1 },
+          { q: 'Which is a linear equation?', opts: ['x²+1=0','x³=8','2x+3=7','x²−x=0'], ans: 2 },
+          { q: 'Solve: 2x − 4 = 10', opts: ['x=3','x=7','x=6','x=5'], ans: 1 },
+          { q: 'The graph of a linear equation is always a?', opts: ['Curve','Circle','Straight line','Parabola'], ans: 2 },
+        ]
+      },
+    ]
+  },
+  english: {
+    name: '📝 English',
+    subtitle: 'Language, literature & grammar',
+    lessons: [
+      {
+        title: 'Parts of Speech',
+        sub: 'Nouns, verbs, adjectives & more',
+        done: true, stars: 3,
+        emoji: '📖',
+        content: `
+          <h2>📖 Parts of Speech</h2>
+          <p>Every word in the English language belongs to a <strong>part of speech</strong> — a category that tells us how the word functions in a sentence. There are 8 main parts of speech!</p>
+          <div class="lesson-highlight">🔑 The 8 Parts: Noun, Pronoun, Verb, Adjective, Adverb, Preposition, Conjunction, Interjection</div>
+          <p>Understanding parts of speech helps you write better sentences and understand what you read!</p>
+          <div class="lesson-image-box">📖✍️🗣️</div>
+          <p>Let's look at each one with examples:<br>
+          🔷 <strong>Noun</strong>: person, place, thing (Priya, Mumbai, book)<br>
+          🔷 <strong>Verb</strong>: action or state (run, is, think)<br>
+          🔷 <strong>Adjective</strong>: describes a noun (tall, beautiful, three)<br>
+          🔷 <strong>Adverb</strong>: describes a verb (quickly, very, well)</p>
+          <div class="fun-fact-box">
+            <span class="emoji">💬</span>
+            <span><strong>Fun Fact:</strong> The word "set" has the most definitions in the English dictionary — over 430! It can be a noun, verb, and adjective all at once.</span>
+          </div>
+        `,
+        questions: [
+          { icon: '🔷', q: 'In "The quick brown fox jumps", identify all parts of speech!', hint: 'The=article, quick/brown=?, fox=?, jumps=?', answer: 'The (article/determiner), quick (adjective), brown (adjective), fox (noun), jumps (verb). Articles are sometimes grouped with adjectives!' },
+          { icon: '🗣️', q: 'Why do we need different parts of speech?', hint: 'Think about what each one does...', answer: 'Each part of speech plays a different ROLE. Nouns are subjects/objects, verbs show actions, adjectives add detail. Without this system, sentences would be unclear and chaotic!' },
+          { icon: '✍️', q: 'Is "light" always the same part of speech?', hint: 'Think: light (noun), light (verb), light (adjective)...', answer: 'NO! Light can be a NOUN (turn on the light), VERB (light the candle), or ADJECTIVE (light color). Context determines which part of speech a word is!' },
+          { icon: '📚', q: 'Change "run" (verb) into a noun. How?', hint: 'Add -ing, -er, or -tion...', answer: 'Run (verb) → "a run" (noun: went for a run), "running" (noun: running is fun), "runner" (noun: person who runs). Changing word form like this is called DERIVATION!' },
+        ],
+        quiz: [
+          { q: 'In "She sings beautifully", what is "beautifully"?', opts: ['Noun','Adjective','Adverb','Verb'], ans: 2 },
+          { q: 'How many main parts of speech are there in English?', opts: ['6','7','8','10'], ans: 2 },
+          { q: 'What part of speech is "Mumbai" in this sentence: "I live in Mumbai"?', opts: ['Verb','Pronoun','Noun','Adjective'], ans: 2 },
+          { q: '"Oh!" is an example of a?', opts: ['Noun','Conjunction','Interjection','Preposition'], ans: 2 },
+          { q: '"And, but, or, so" are examples of?', opts: ['Prepositions','Conjunctions','Adverbs','Pronouns'], ans: 1 },
+        ]
+      },
+    ]
+  }
+};
+
+// Challenge uses science lesson 0 quiz
+const CHALLENGE_QUIZ = SUBJECTS.science.lessons[0].quiz;
+
+// ============================================================
+// STATE
+// ============================================================
+let state = {
+  currentSubject: null,
+  currentLesson: null,
+  currentQuiz: [],
+  quizIndex: 0,
+  quizScore: 0,
+  quizAnswered: false,
+  xp: 340,
+  isChallenge: false
+};
+
+// ============================================================
+// SCREEN MANAGEMENT
+// ============================================================
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById('screen-' + name);
+  if (el) el.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ============================================================
+// SIDEBAR TOGGLE (mobile)
+// ============================================================
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+function setActive(el) {
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  el.classList.add('active');
+  if (window.innerWidth <= 900) toggleSidebar();
+}
+
+// ============================================================
+// SUBJECTS & LESSONS
+// ============================================================
+function openSubject(key) {
+  state.currentSubject = key;
+  const sub = SUBJECTS[key];
+  document.getElementById('lessons-title').textContent = sub.name;
+  document.getElementById('lessons-subtitle').textContent = sub.subtitle;
+
+  const list = document.getElementById('lesson-list');
+  list.innerHTML = '';
+  sub.lessons.forEach((lesson, i) => {
+    const stars = lesson.stars > 0
+      ? '⭐'.repeat(lesson.stars)
+      : '<span style="color:#ccc">☆☆☆</span>';
+    const doneClass = lesson.done ? ' done' : '';
+    const doneIcon = lesson.done ? '✅' : '📖';
+    list.innerHTML += `
+      <div class="lesson-item" onclick="openLesson(${i})">
+        <div class="lesson-num${doneClass}">${lesson.done ? '✓' : i + 1}</div>
+        <div>
+          <div class="lesson-item-title">${doneIcon} ${lesson.lesson || lesson.title}</div>
+          <div class="lesson-item-sub">${lesson.sub}</div>
+        </div>
+        <div class="lesson-stars">${stars}</div>
+      </div>
+    `;
+  });
+
+  showScreen('lessons');
+}
+
+function openLesson(index) {
+  state.currentLesson = index;
+  const lesson = SUBJECTS[state.currentSubject].lessons[index];
+  document.getElementById('lesson-content-title').textContent = lesson.title;
+  document.getElementById('lesson-body').innerHTML = lesson.content;
+  showScreen('lesson-content');
+}
+
+// ============================================================
+// CURIOUS QUESTIONS
+// ============================================================
+function showCuriousQuestions() {
+  const lesson = SUBJECTS[state.currentSubject].lessons[state.currentLesson];
+  const grid = document.getElementById('questions-grid');
+  grid.innerHTML = '';
+  lesson.questions.forEach((q, i) => {
+    grid.innerHTML += `
+      <div class="q-bubble" id="qb-${i}" onclick="revealQuestion(${i})">
+        <span class="q-icon">${q.icon}</span>
+        <span class="q-text">${q.q}</span>
+        <span class="q-hint">💭 ${q.hint}</span>
+        <div class="q-reveal" id="qa-${i}">${q.answer}</div>
+      </div>
+    `;
+  });
+  showScreen('questions');
+}
+
+function revealQuestion(i) {
+  const bubble = document.getElementById('qb-' + i);
+  bubble.classList.toggle('revealed');
+  if (bubble.classList.contains('revealed')) {
+    addXP(5, bubble);
+  }
+}
+
+// ============================================================
+// QUIZ
+// ============================================================
+function startQuiz(quizData, label, isChallenge) {
+  state.currentQuiz = quizData;
+  state.quizIndex = 0;
+  state.quizScore = 0;
+  state.isChallenge = isChallenge || false;
+  document.getElementById('quiz-subject-label').textContent = label || 'Quiz Time!';
+  renderQuestion();
+  showScreen('quiz');
+}
+
+function startChallenge() {
+  state.currentSubject = 'science';
+  state.currentLesson = 0;
+  startQuiz(CHALLENGE_QUIZ, '⚡ Daily Challenge — Science', true);
+}
+
+function renderQuestion() {
+  const q = state.currentQuiz[state.quizIndex];
+  const total = state.currentQuiz.length;
+  const pct = ((state.quizIndex) / total * 100).toFixed(0);
+
+  document.getElementById('quiz-card').innerHTML = `
+    <div class="quiz-progress-top">
+      <span class="quiz-step-label">Question ${state.quizIndex + 1} of ${total}</span>
+      <div class="quiz-progress-bar">
+        <div class="quiz-progress-active" style="width:${pct}%"></div>
+      </div>
+      <span class="quiz-step-label">${state.quizScore} pts</span>
+    </div>
+    <div class="quiz-question">${q.q}</div>
+    <div class="quiz-options" id="quiz-opts">
+      ${q.opts.map((opt, i) => `
+        <button class="quiz-opt" onclick="selectAnswer(${i})">
+          <span class="opt-letter">${['A','B','C','D'][i]}</span>
+          ${opt}
+        </button>
+      `).join('')}
+    </div>
+    <div class="quiz-feedback" id="quiz-feedback"></div>
+    <button class="btn-next" id="next-btn" onclick="nextQuestion()" style="display:none;margin-top:16px;">
+      ${state.quizIndex < state.currentQuiz.length - 1 ? 'Next Question →' : 'See Results 🎉'}
+    </button>
+  `;
+  state.quizAnswered = false;
+}
+
+function selectAnswer(chosen) {
+  if (state.quizAnswered) return;
+  state.quizAnswered = true;
+
+  const q = state.currentQuiz[state.quizIndex];
+  const opts = document.querySelectorAll('.quiz-opt');
+  const feedback = document.getElementById('quiz-feedback');
+
+  opts.forEach((opt, i) => {
+    opt.classList.add('answered');
+    if (i === q.ans) opt.classList.add('correct');
+    else if (i === chosen && chosen !== q.ans) opt.classList.add('wrong');
+  });
+
+  if (chosen === q.ans) {
+    state.quizScore++;
+    feedback.className = 'quiz-feedback show correct';
+    feedback.innerHTML = '✅ Correct! +10 XP 🌟';
+    addXP(10, document.getElementById('quiz-card'));
+    showToast('⭐ Correct! Well done!');
+  } else {
+    feedback.className = 'quiz-feedback show wrong';
+    feedback.innerHTML = `❌ Not quite! The answer was: <strong>${q.opts[q.ans]}</strong>`;
+    showToast('❌ Not quite — try the next one!');
+  }
+
+  document.getElementById('next-btn').style.display = 'inline-flex';
+}
+
+function nextQuestion() {
+  state.quizIndex++;
+  if (state.quizIndex < state.currentQuiz.length) {
+    renderQuestion();
+  } else {
+    showScore();
+  }
+}
+
+function showScore() {
+  const total = state.currentQuiz.length;
+  const score = state.quizScore;
+  const pct = score / total;
+
+  let emoji = '😊', title = 'Good Try!', msg = 'Keep practicing!';
+  let stars = '⭐';
+  if (pct === 1)   { emoji = '🏆'; title = 'Perfect Score!'; msg = '🎊 You answered everything correctly! You\'re a genius!'; stars = '⭐⭐⭐'; }
+  else if (pct >= 0.8) { emoji = '🎉'; title = 'Excellent!'; msg = '🎊 Awesome job! You earned a bonus badge!'; stars = '⭐⭐⭐'; unlockTopLearner(); }
+  else if (pct >= 0.6) { emoji = '😄'; title = 'Great Work!'; msg = '👍 You\'re getting there! Review and try again!'; stars = '⭐⭐'; }
+  else if (pct >= 0.4) { emoji = '💪'; title = 'Keep Going!'; msg = '📖 Read the lesson again and retry!'; stars = '⭐'; }
+
+  // Update XP & progress
+  const bonus = state.isChallenge ? 50 : 20;
+  state.xp += bonus;
+  updateXP();
+  updateProgress();
+
+  // Mark lesson done
+  if (!state.isChallenge && state.currentSubject && state.currentLesson !== null) {
+    const lesson = SUBJECTS[state.currentSubject].lessons[state.currentLesson];
+    lesson.done = true;
+    lesson.stars = pct === 1 ? 3 : pct >= 0.6 ? 2 : 1;
+  }
+
+  document.getElementById('score-emoji').textContent = emoji;
+  document.getElementById('score-title').textContent = title;
+  document.getElementById('score-sub').textContent = `You scored ${score} out of ${total}${state.isChallenge ? ' — Daily Challenge Complete!' : ''}`;
+  document.getElementById('score-big').textContent = `${score}/${total}`;
+  document.getElementById('score-stars').textContent = stars;
+  document.getElementById('score-msg').textContent = msg + ` +${bonus} XP earned!`;
+  showScreen('score');
+  showToast(`${emoji} ${title} — ${bonus} XP earned!`);
+}
+
+function retryQuiz() {
+  startQuiz(state.currentQuiz, document.getElementById('quiz-subject-label').textContent, state.isChallenge);
+}
+
+// Called from lesson "Take Quiz" flow
+function showScreen_withQuiz(name) {
+  if (name === 'quiz') {
+    const lesson = SUBJECTS[state.currentSubject].lessons[state.currentLesson];
+    startQuiz(lesson.quiz, `${SUBJECTS[state.currentSubject].name} Quiz`, false);
+  } else {
+    showScreen(name);
+  }
+}
+
+// Override btn-next in question screen to launch quiz
+document.addEventListener('click', function(e) {
+  if (e.target && e.target.closest('#screen-questions .btn-next')) {
+    const lesson = SUBJECTS[state.currentSubject].lessons[state.currentLesson];
+    startQuiz(lesson.quiz, `${SUBJECTS[state.currentSubject].name} Quiz`, false);
+  }
+});
+
+// ============================================================
+// GAMIFICATION
+// ============================================================
+function addXP(amount, el) {
+  state.xp += amount;
+  updateXP();
+  // Float animation
+  if (el) {
+    const rect = el.getBoundingClientRect();
+    const pop = document.createElement('div');
+    pop.className = 'xp-pop';
+    pop.textContent = `+${amount} XP ⚡`;
+    pop.style.left = (rect.left + rect.width / 2 - 30) + 'px';
+    pop.style.top  = (rect.top + window.scrollY) + 'px';
+    document.body.appendChild(pop);
+    setTimeout(() => pop.remove(), 1300);
+  }
+}
+
+function updateXP() {
+  const lvl = Math.floor(state.xp / 100) + 1;
+  document.getElementById('xp-display').textContent = `⚡ ${state.xp} XP`;
+  document.getElementById('top-xp').textContent = state.xp;
+  document.getElementById('level-badge').textContent = `Level ${lvl}`;
+}
+
+function updateProgress() {
+  const pct = Math.min(100, Math.round(state.xp / 10));
+  document.getElementById('main-progress').style.width = pct + '%';
+  document.getElementById('progress-pct').textContent = pct + '%';
+}
+
+function unlockTopLearner() {
+  const badge = document.getElementById('badge-top');
+  if (badge && badge.classList.contains('locked')) {
+    badge.classList.remove('locked');
+    badge.classList.add('unlocked');
+    showToast('🏅 Badge Unlocked: Top Learner!');
+  }
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(msg, icon) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+updateXP();
+updateProgress();
+</script>
+</body>
+</html>
